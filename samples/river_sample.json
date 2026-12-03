@@ -1,0 +1,23 @@
+{
+  "body": {
+    "item": [{
+      "RIV_NM": "대청호", "LOC_POINT": "3", "LAT": "36°25´52˝", "LON": "127°33´04˝",
+      "DATE_Y": "2020", "DATE_M": "10", "DATE_D": "30", "TIME_H": "15", "TIME_I": "0", "WEATHER": "흐림",
+      "DEPTH": "22", "TEMP_S": "11.30", "TEMP_B": "10.10", "CDT_S": "50.50", "CDT_B": "48.00", "CL_S": null, "CL_B": null,
+      "PH_S": "7.60", "PH_B": "7.50", "DO_S": "9.60", "DO_B": "7.60", "BOD_S": "2.13", "BOD_B": "1.95", "COD_S": null, "COD_B": null,
+      "NH4_N_S": "0.080", "NH4_N_B": "0.074", "NO3_N_S": "0.705", "NO3_N_B": "0.720", "NO2_N_S": "0.056", "NO2_N_B": "0.026",
+      "DIN_S": "0.841", "DIN_B": "0.820", "TN_S": "1.024", "TN_B": "1.045", "DIP_S": "0.040", "DIP_B": "0.034",
+      "TP_S": "0.049", "TP_B": "0.048", "SIL_S": "1.930", "SIL_B": "1.840", "CHL_S": "2.96", "CHL_B": null,
+      "SS_S": "2.30", "SS_B": null, "M": "2.5"
+    }, {
+      "RIV_NM": "대청호", "LOC_POINT": "2", "LAT": "36°22´30˝", "LON": "127°34´01˝",
+      "DATE_Y": "2020", "DATE_M": "10", "DATE_D": "30", "TIME_H": "14", "TIME_I": "20", "WEATHER": "약간 흐림",
+      "DEPTH": null, "TEMP_S": "21.00", "TEMP_B": "11.30", "CDT_S": "10.20", "CDT_B": "46.20", "CL_S": "44.30", "CL_B": null,
+      "PH_S": null, "PH_B": "7.60", "DO_S": "7.50", "DO_B": "10.00", "BOD_S": "7.70", "BOD_B": "2.14", "COD_S": "1.94", "COD_B": null,
+      "NH4_N_S": null, "NH4_N_B": "0.077", "NO3_N_S": "0.072", "NO3_N_B": "0.760", "NO2_N_S": "0.698", "NO2_N_B": "0.058",
+      "DIN_S": "0.027", "DIN_B": "0.895", "TN_S": "0.797", "TN_B": "1.128", "DIP_S": "0.964", "DIP_B": "0.040",
+      "TP_S": "0.035", "TP_B": "0.050", "SIL_S": "0.050", "SIL_B": "1.820", "SS_S": null, "SS_B": "2.20", "M": null
+    }]
+  },
+  "header": { "resultMsg": "success", "resultCode": "00" }
+}

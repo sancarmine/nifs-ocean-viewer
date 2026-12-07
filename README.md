@@ -5,7 +5,7 @@
 
 ## ⬇️ 다운로드
 
-**[NifsOceanViewer.exe 다운로드](https://github.com/sancarmine/nifs-ocean-viewer/releases/latest/download/NifsOceanViewer.exe)** (약 92KB)
+**[NifsOceanViewer.exe 다운로드](https://github.com/sancarmine/nifs-ocean-viewer/releases/latest/download/NifsOceanViewer.exe)** (약 111KB)
 
 - 모든 버전과 변경 내역은 [Releases](https://github.com/sancarmine/nifs-ocean-viewer/releases) 페이지에 있습니다.
 - 실행 환경: Windows 10 / 11. 필요한 .NET Framework 4.8은 Windows에 기본으로 들어 있어 별도로 설치할 것이 없습니다.
@@ -45,6 +45,18 @@
 새 데이터를 받아올 때는 인터넷 연결이 필요합니다. 한 번 받아온 데이터는 *파일 → JSON으로 저장* 해 두면
 *파일 → JSON 파일 열기* 로 오프라인에서도 볼 수 있습니다.
 인증키가 없어도 [`samples`](samples) 폴더의 예제 파일(API 문서의 예시 데이터)로 화면을 확인해 볼 수 있습니다.
+
+## 기술문의
+
+<img src="assets/longarmmonkey.png" alt="롱암몽키 로고" width="120" align="right">
+
+사용 중 궁금한 점이나 오류는 **롱암몽키**로 문의해 주세요. 프로그램에서는 상단 메뉴의 **[기술문의]** 를 누르면 문의 창이 열립니다.
+
+- **GitHub Issues**: [github.com/sancarmine/nifs-ocean-viewer/issues](https://github.com/sancarmine/nifs-ocean-viewer/issues) — 다른 사용자의 질문과 답변도 함께 볼 수 있습니다.
+- **인스타그램 DM**: [@10n9_arm_monkey](https://www.instagram.com/10n9_arm_monkey/)
+
+문의할 때 프로그램과 Windows 버전(기술문의 창의 **[환경 정보 복사]** 버튼), 조회 조건과 오류 메시지를 함께 알려 주시면 더 빨리 확인할 수 있습니다.
+GitHub Issues는 누구나 볼 수 있으니 **인증키는 적지 마세요.**
 
 ## 데이터 출처
 
@@ -101,12 +113,15 @@ cd nifs-ocean-viewer
 src/
   Program.cs      진입점, 어셈블리 정보
   MainForm.cs     화면(WinForms)
+  InquiryForm.cs  롱암몽키 기술문의 창
   NifsApi.cs      API 호출 · 응답 파싱 · 표 변환 · 기간 분할
   Settings.cs     설정 저장 (인증키 DPAPI 암호화)
 tests/ApiTests.cs 콘솔 테스트 (모의 HTTP 서버 포함)
 tools/make-icon.ps1 아이콘 생성 스크립트
+tools/make-logo.ps1 롱암몽키 로고 변환 스크립트
 samples/          API 문서의 예시 응답(JSON)
 assets/app.ico    앱 아이콘
+assets/longarmmonkey.png 롱암몽키 로고 (exe에 리소스로 포함)
 app.manifest      DPI 인식 · 공용 컨트롤 설정
 build.cmd         빌드 실행 파일 (build.ps1을 실행 정책과 상관없이 실행)
 build.ps1         빌드 스크립트

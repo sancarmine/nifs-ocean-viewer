@@ -21,7 +21,9 @@ $dist = Join-Path $root 'dist'
 New-Item -ItemType Directory -Force $dist | Out-Null
 $exe = Join-Path $dist 'NifsOceanViewer.exe'
 $src = Get-ChildItem (Join-Path $root 'src') -Filter *.cs | ForEach-Object { $_.FullName }
-& $csc @common /target:winexe "/out:$exe" "/win32icon:$ico" "/win32manifest:$(Join-Path $root 'app.manifest')" @src
+# Long Arm Monkey logo for the inquiry dialog (regenerate with tools\make-logo.ps1)
+$logo = "/resource:$(Join-Path $root 'assets\longarmmonkey.png'),NifsOceanViewer.LongArmMonkey.png"
+& $csc @common /target:winexe "/out:$exe" "/win32icon:$ico" "/win32manifest:$(Join-Path $root 'app.manifest')" $logo @src
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 Write-Host "Built: $exe"
 

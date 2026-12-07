@@ -33,6 +33,9 @@ SDK나 Visual Studio 없이, Windows에 기본으로 들어 있는 .NET Framewor
   - `TableBuilder`: DataTable 변환, 측정일시 통합, 도분초 → 십진 좌표
   - `ApiException`: 결과 코드와 한글 설명
 - `src/MainForm.cs`: 화면.
+- `src/InquiryForm.cs`: 롱암몽키 기술문의 창(메뉴의 [기술문의]).
+  - 문의 창구(GitHub Issues, 인스타그램 `@10n9_arm_monkey`)는 이 파일의 상수와 README의 '기술문의' 섹션 두 곳에 있습니다. 바꿀 때 둘 다 고칩니다.
+  - 로고 `assets/longarmmonkey.png`는 `build.ps1`의 `/resource:`로 exe에 들어갑니다. 원본 로고가 바뀌면 `tools/make-logo.ps1 -Source <파일>`로 다시 만듭니다(흰 배경 16단계 회색 PNG).
 - `src/Settings.cs`: `%APPDATA%\NifsOceanViewer\settings.ini`를 읽고 씁니다. 인증키는 DPAPI(CurrentUser)로 암호화합니다.
 - `tests/ApiTests.cs`: 테스트 프레임워크 없는 콘솔 테스트입니다. `samples/`의 JSON과 TcpListener 모의 서버를 씁니다.
 

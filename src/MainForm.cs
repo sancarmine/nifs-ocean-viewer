@@ -16,6 +16,7 @@ namespace NifsOceanViewer
     public sealed class MainForm : Form
     {
         public const string AppTitle = "어장환경관측자료 조회";
+        public static readonly string AppVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
         const string AllNames = "(전체)";
         const string HomepageUrl = "https://www.nifs.go.kr";
 
@@ -86,9 +87,12 @@ namespace NifsOceanViewer
             mHelp.DropDownItems.AddRange(new ToolStripItem[]
             {
                 new ToolStripMenuItem("인증키 발급 안내", null, (s, e) => ShowKeyHelp()),
+                new ToolStripMenuItem(InquiryForm.BrandName + " 기술문의...", null, (s, e) => ShowInquiry()),
+                new ToolStripSeparator(),
                 new ToolStripMenuItem("프로그램 정보", null, (s, e) => ShowAbout())
             });
-            menu.Items.AddRange(new ToolStripItem[] { mFile, mHelp });
+            var mInquiry = new ToolStripMenuItem("기술문의(&Q)", null, (s, e) => ShowInquiry()) { Name = "mnuInquiry" };
+            menu.Items.AddRange(new ToolStripItem[] { mFile, mHelp, mInquiry });
             MainMenuStrip = menu;
 
             // 조회 조건
@@ -630,15 +634,24 @@ namespace NifsOceanViewer
             }
         }
 
+        void ShowInquiry()
+        {
+            using (var f = new InquiryForm()) f.ShowDialog(this);
+        }
+
         void ShowAbout()
         {
             string msg =
-                AppTitle + " v1.0\n\n" +
+                AppTitle + " v" + AppVersion + "\n\n" +
                 "데이터 출처: 국립수산과학원 어장환경관측자료 OpenAPI\n" +
                 "  · 해수면 관측 정보 (femoSeaList)\n" +
                 "  · 내수면 관측 정보 (femoRivList)\n\n" +
                 "설정 파일: " + AppSettings.FilePath + "\n" +
-                "(인증키는 현재 Windows 사용자 계정으로 암호화되어 저장됩니다.)";
+                "(인증키는 현재 Windows 사용자 계정으로 암호화되어 저장됩니다.)\n\n" +
+                "기술문의: " + InquiryForm.BrandName + "\n" +
+                "  · GitHub Issues: " + InquiryForm.IssuesUrl + "\n" +
+                "  · 인스타그램 DM: @" + InquiryForm.InstagramId + "\n" +
+                "  (메뉴의 [기술문의]에서 바로 열 수 있습니다.)";
             MessageBox.Show(this, msg, "프로그램 정보", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 

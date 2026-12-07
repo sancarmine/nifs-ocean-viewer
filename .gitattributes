@@ -1,0 +1,18 @@
+# Line endings: stored as LF in the repository, checked out per file type below.
+* text=auto
+
+# Windows-only files: always CRLF in the working tree, whatever core.autocrlf says.
+*.cmd      text eol=crlf
+*.bat      text eol=crlf
+*.ps1      text eol=crlf
+*.cs       text eol=crlf
+*.manifest text eol=crlf
+
+*.md   text
+*.json text
+
+*.ico binary
+*.png binary
+*.exe binary
+*.dll binary
+*.pdf binary

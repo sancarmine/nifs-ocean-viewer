@@ -62,15 +62,38 @@
 
 ## 직접 빌드하기
 
-Windows에 기본 내장된 .NET Framework C# 컴파일러(`csc.exe`)를 사용하므로 SDK 설치가 필요 없습니다.
+Windows에 기본 내장된 .NET Framework C# 컴파일러(`csc.exe`)를 사용하므로 SDK나 Visual Studio를 설치할 필요가 없습니다.
 
 ```powershell
-.\build.ps1              # dist\NifsOceanViewer.exe 생성
-.\build.ps1 -Test        # 파싱 · 기간 분할 · 모의 서버 테스트까지 실행
-.\build.ps1 -Test -Live  # 실제 NIFS 서버 호출 테스트 포함 (잘못된 키로 오류 응답 확인)
+.\build.cmd              # dist\NifsOceanViewer.exe 생성
+.\build.cmd -Test        # 파싱 · 기간 분할 · 모의 서버 테스트까지 실행
+.\build.cmd -Test -Live  # 실제 NIFS 서버 호출 테스트 포함 (잘못된 키로 오류 응답 확인)
 ```
 
-> 다시 빌드하면 exe 파일 내용이 바뀌므로 스마트 앱 컨트롤 판정을 새로 받게 됩니다.
+- `build.cmd`는 `build.ps1`을 실행해 주는 파일입니다. Windows 기본 설정(PowerShell 실행 정책 Restricted)에서는 `.ps1`을 바로 실행할 수 없는데,
+  `build.cmd`는 이 빌드 한 번에만 실행 정책을 풀어 주므로 PC 설정을 바꾸지 않아도 됩니다.
+- 다시 빌드하면 exe 파일 내용이 바뀌므로 스마트 앱 컨트롤 판정을 새로 받게 됩니다.
+
+### 다른 컴퓨터에서 작업하기
+
+Windows 10 / 11과 [Git](https://git-scm.com/download/win)만 있으면 됩니다.
+
+```powershell
+git clone https://github.com/sancarmine/nifs-ocean-viewer.git
+cd nifs-ocean-viewer
+.\build.cmd -Test
+```
+
+- 그다음부터는 `git pull`로 최신 코드를 받고 `.\build.cmd`로 다시 빌드하면 됩니다.
+- 그 PC에서 처음 커밋하기 전에 작성자 정보를 한 번 설정합니다. 이메일은 GitHub *Settings → Emails* 에 있는 `…@users.noreply.github.com` 주소를 쓰면 개인 메일이 커밋에 남지 않습니다.
+  ```powershell
+  git config user.name "이름"
+  git config user.email "아이디@users.noreply.github.com"
+  ```
+- 푸시하려면 그 PC에서 GitHub 로그인이 필요합니다. `gh auth login`으로 로그인하거나, 첫 `git push` 때 뜨는 로그인 창을 사용합니다.
+- **인증키는 PC마다 프로그램에서 다시 입력합니다.** 저장된 키는 그 PC의 Windows 계정으로 암호화되어 있어 저장소에도 올라가지 않고 다른 PC로 옮겨지지도 않습니다.
+- 스마트 앱 컨트롤이 켜진 PC에서는 새로 빌드한 exe나 테스트(`build\ApiTests.exe`) 실행이 차단될 수 있습니다.
+- [Claude Code](https://claude.com/claude-code)로 작업할 때 필요한 빌드 방법 · 코드 제약 · 릴리스 절차는 [`CLAUDE.md`](CLAUDE.md)에 있습니다.
 
 ### 폴더 구조
 
@@ -85,7 +108,10 @@ tools/make-icon.ps1 아이콘 생성 스크립트
 samples/          API 문서의 예시 응답(JSON)
 assets/app.ico    앱 아이콘
 app.manifest      DPI 인식 · 공용 컨트롤 설정
+build.cmd         빌드 실행 파일 (build.ps1을 실행 정책과 상관없이 실행)
 build.ps1         빌드 스크립트
+CLAUDE.md         Claude Code용 작업 안내
+.gitattributes    줄바꿈 규칙 (PC마다 git 설정이 달라도 같게 받아지도록)
 LICENSE           MIT 라이선스
 ```
 
